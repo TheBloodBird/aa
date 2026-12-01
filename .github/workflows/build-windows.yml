@@ -1,0 +1,31 @@
+
+name: Compilar EXE Windows - Grupo 8 Mango
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Compilar ejecutable
+        run: |
+          python -m PyInstaller --noconfirm --clean --onefile --windowed --name Grupo8_Enfriamiento_Mango grupo8_mango.py
+
+      - name: Publicar ejecutable
+        uses: actions/upload-artifact@v4
+        with:
+          name: Grupo8-Enfriamiento-Mango-Windows-EXE
+          path: dist/Grupo8_Enfriamiento_Mango.exe
