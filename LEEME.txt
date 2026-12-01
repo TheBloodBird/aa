@@ -1,0 +1,33 @@
+GRUPO 8 — ENFRIAMIENTO DE PULPA DE MANGO
+
+Paquete de aplicación de escritorio basado en el notebook proporcionado.
+Incluye:
+- Ecuación de calor 1D con temperatura fija Ts en ambas superficies.
+- Métodos explícito, implícito y Crank-Nicolson.
+- Algoritmo de Thomas para sistemas tridiagonales.
+- Ajuste automático de dt del método explícito para respetar r <= 0.5.
+- Referencia fina Crank-Nicolson.
+- Gráfica de temperatura central y perfiles espaciales.
+- Evaluación de errores espaciales en 2, 4 y 6 minutos.
+- Tablas de temperaturas, estabilidad, refinamiento espacial y temporal, y métricas.
+- Exportación de resultados a Excel.
+
+PARÁMETROS INICIALES (los valores predeterminados del notebook):
+L=0.01 m; T0=35 °C; Ts=5 °C; alpha=1.2e-7 m²/s;
+tiempo=30 min; Nx=21; dt solicitado=10 s.
+
+COMPILAR EXE SIN INSTALAR PYTHON EN TU PC:
+1. Sube todos los archivos de esta carpeta al repositorio GitHub.
+2. Asegúrate de conservar la ruta .github/workflows/build-windows.yml.
+   La carpeta debe llamarse exactamente "workflows" (en inglés).
+3. En GitHub abre Actions.
+4. Selecciona "Compilar EXE Windows - Grupo 8 Mango" y pulsa Run workflow.
+5. Cuando el trabajo termine en verde, descarga el artefacto
+   "Grupo8-Enfriamiento-Mango-Windows-EXE".
+6. Extrae el ZIP descargado y ejecuta Grupo8_Enfriamiento_Mango.exe.
+
+NOTA:
+El notebook original incluye elementos propios de Google Colab (pedir_float,
+display, HTML, Plotly e IPython). Esta versión lleva los cálculos numéricos
+y las tablas a una interfaz de escritorio Tkinter/Matplotlib, sin requerir
+Colab ni Python instalado en el equipo donde se ejecuta el EXE.
